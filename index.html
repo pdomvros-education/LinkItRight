@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Link It Right! | The English Linking Words Hub</title>
+  <style>
+    :root {
+      --blue: #0b4f8a;
+      --blue-3: #eaf4ff;
+      --red: #c62828;
+      --paper: #ffffff;
+      --ink: #1f2a37;
+      --muted: #5f6b7a;
+      --border: #d9e2ec;
+      --shadow: 0 10px 24px rgba(11, 79, 138, 0.10);
+      --start: #edf6ff;
+      --build: #fff7e9;
+      --shift: #fff1f1;
+      --explain: #effcf5;
+      --support: #f7f1ff;
+      --position: #eef7f8;
+      --respond: #fef6e7;
+      --end: #f4f6ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(11,79,138,0.06), transparent 24%),
+        radial-gradient(circle at top right, rgba(198,40,40,0.06), transparent 22%),
+        linear-gradient(180deg, #f8fbff 0%, #fffdf9 100%);
+    }
+    .page-shell { width: min(1240px, calc(100% - 32px)); margin: 0 auto; }
+    .hero { padding: 22px 0 10px; }
+    .hero-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(248,251,255,0.96));
+      border: 1px solid rgba(11,79,138,0.15);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .logo-wrap { display: flex; justify-content: center; align-items: center; padding: 8px; }
+    .logo-wrap img { width: 100%; max-width: 160px; height: auto; display: block; filter: drop-shadow(0 8px 18px rgba(0,0,0,0.08)); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+      background: var(--blue-3); color: var(--blue); font-weight: 700; letter-spacing: 0.02em; font-size: 0.88rem; margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(2rem, 4.8vw, 3.4rem); line-height: 1.05; color: var(--blue); }
+    .subtitle { margin: 0; font-size: clamp(1.05rem, 2vw, 1.35rem); color: var(--red); font-weight: 700; }
+    .hero-copy { margin-top: 14px; max-width: 780px; color: var(--muted); font-size: 1.02rem; line-height: 1.7; }
+    .stat-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .stat {
+      background: var(--paper); border: 1px solid var(--border); border-radius: 999px; padding: 10px 14px;
+      font-weight: 700; color: var(--blue); box-shadow: 0 4px 10px rgba(11,79,138,0.05);
+    }
+    .sticky-tools {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(8px);
+      background: rgba(248, 251, 255, 0.86); border-bottom: 1px solid rgba(11,79,138,0.10); margin-top: 16px;
+    }
+    .tools-inner {
+      width: min(1240px, calc(100% - 32px)); margin: 0 auto; padding: 10px 0;
+      display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center;
+    }
+    .search-wrap { position: relative; }
+    .search-wrap input {
+      width: 100%; padding: 15px 16px 15px 48px; border-radius: 999px; border: 1px solid var(--border);
+      font-size: 1rem; outline: none; background: white; color: var(--ink); box-shadow: 0 3px 10px rgba(11,79,138,0.05);
+    }
+    .search-wrap svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; fill: var(--blue); opacity: 0.8; }
+    .toggle-group, .utility-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: 1px solid rgba(11,79,138,0.14); background: white; color: var(--blue); border-radius: 999px;
+      padding: 10px 14px; font-weight: 700; cursor: pointer; transition: 0.2s ease;
+    }
+    button:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(11,79,138,0.10); }
+    button.active { background: var(--blue); color: white; border-color: var(--blue); }
+    main { padding: 18px 0 36px; }
+    .section-card {
+      background: rgba(255,255,255,0.92); border: 1px solid var(--border); border-radius: 24px;
+      box-shadow: var(--shadow); padding: 18px; margin-bottom: 16px;
+    }
+    details.section-panel {
+      background: rgba(255,255,255,0.92); border: 1px solid var(--border); border-radius: 24px;
+      box-shadow: var(--shadow); margin-bottom: 16px; overflow: hidden;
+    }
+    details.section-panel > summary {
+      padding: 16px 18px; display: flex; justify-content: space-between; align-items: center;
+      gap: 14px; cursor: pointer; background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(248,251,255,0.92));
+    }
+    details.section-panel > summary h2 { margin: 0 0 6px; }
+    details.section-panel > summary p { margin: 0; color: var(--muted); line-height: 1.6; }
+    details.section-panel > summary::after {
+      content: '＋'; font-size: 1.6rem; line-height: 1; color: var(--blue); font-weight: 700; flex: 0 0 auto;
+    }
+    details.section-panel[open] > summary::after { content: '−'; }
+    .panel-body { padding: 0 18px 16px; border-top: 1px solid rgba(11,79,138,0.08); }
+    h2 { margin: 0 0 8px; color: var(--blue); font-size: clamp(1.35rem, 2.7vw, 2rem); }
+    .section-intro { margin: 0; color: var(--muted); line-height: 1.7; }
+    .quick-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .quick-btn {
+      text-align: left; border-radius: 16px; padding: 13px 14px 12px; background: white;
+      border: 1px solid rgba(11,79,138,0.12); box-shadow: 0 8px 16px rgba(11,79,138,0.06); min-height: 88px;
+    }
+    .quick-btn small { display: block; color: var(--muted); margin-top: 6px; font-weight: 600; }
+    .family-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .family-card {
+      border-radius: 18px; padding: 14px; border: 1px solid rgba(11,79,138,0.10); text-decoration: none; color: inherit;
+      display: block; box-shadow: 0 8px 18px rgba(11,79,138,0.06);
+    }
+    .family-card h3 { margin: 0 0 6px; color: var(--blue); font-size: 1.15rem; }
+    .family-card p { margin: 0 0 10px; color: var(--muted); line-height: 1.5; font-size: 0.96rem; }
+    .family-card .mini-tags, .legend { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mini-tag {
+      font-size: 0.8rem; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(11,79,138,0.08); color: var(--blue); font-weight: 700;
+    }
+    .family-Start { background: var(--start); }
+    .family-Build { background: var(--build); }
+    .family-Shift { background: var(--shift); }
+    .family-Explain { background: var(--explain); }
+    .family-Support { background: var(--support); }
+    .family-Position { background: var(--position); }
+    .family-Respond { background: var(--respond); }
+    .family-End { background: var(--end); }
+    .results-bar { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+    .results-note { color: var(--muted); font-weight: 600; }
+    .categories { display: grid; gap: 16px; }
+    .family-section { border-radius: 22px; border: 1px solid rgba(11,79,138,0.12); overflow: hidden; box-shadow: 0 10px 20px rgba(11,79,138,0.05); }
+    .family-header { padding: 15px 18px; border-bottom: 1px solid rgba(11,79,138,0.08); }
+    .family-header h3 { margin: 0 0 6px; color: var(--blue); font-size: 1.35rem; }
+    .family-header p { margin: 0; color: var(--muted); }
+    .family-body { padding: 14px; display: grid; gap: 10px; }
+    details.category { background: rgba(255,255,255,0.88); border: 1px solid rgba(11,79,138,0.10); border-radius: 18px; overflow: hidden; }
+    details.category[open] { box-shadow: 0 12px 22px rgba(11,79,138,0.08); }
+    summary { list-style: none; cursor: pointer; padding: 14px 16px 12px; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    .summary-title { display: flex; flex-direction: column; gap: 4px; }
+    .summary-title strong { color: var(--blue); font-size: 1.05rem; }
+    .summary-title span { color: var(--muted); line-height: 1.5; }
+    .badge {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 40px; padding: 8px 12px;
+      border-radius: 999px; color: white; font-weight: 800; background: var(--red); box-shadow: 0 6px 12px rgba(198,40,40,0.18);
+    }
+    .category-content { padding: 0 16px 14px; border-top: 1px solid rgba(11,79,138,0.08); }
+    .meta-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; margin-top: 12px; }
+    .example-box, .warning-box { border-radius: 14px; padding: 12px 14px; }
+    .example-box { background: #f8fbff; border: 1px solid rgba(11,79,138,0.10); }
+    .warning-box { background: #fff8f0; border: 1px solid rgba(198,40,40,0.10); }
+    .box-label { display: inline-block; margin-bottom: 6px; color: var(--red); font-weight: 800; letter-spacing: 0.02em; font-size: 0.8rem; text-transform: uppercase; }
+    .phrase-grid { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .phrase-pill {
+      padding: 7px 10px; background: white; border: 1px solid rgba(11,79,138,0.12); border-radius: 999px;
+      color: var(--ink); font-weight: 600; cursor: pointer; transition: 0.18s ease; max-width: 100%;
+    }
+    .phrase-pill:hover { border-color: var(--red); color: var(--red); transform: translateY(-1px); }
+    .phrase-pill mark { background: #fff2a8; padding: 0 2px; border-radius: 4px; }
+    .helper-note { color: var(--muted); margin-top: 8px; font-size: 0.92rem; }
+    .sample-paragraph {
+      background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%); border: 1px solid rgba(11,79,138,0.12);
+      border-radius: 18px; padding: 16px; line-height: 1.8; font-size: 1rem; color: #243042;
+    }
+    .hl { padding: 3px 7px; border-radius: 10px; font-weight: 700; cursor: pointer; border: 1px solid transparent; white-space: nowrap; }
+    .hl:hover { border-color: rgba(11,79,138,0.2); }
+    .hl-start { background: var(--start); color: #0d5d94; }
+    .hl-build { background: var(--build); color: #8a5600; }
+    .hl-shift { background: var(--shift); color: #a02222; }
+    .hl-explain { background: var(--explain); color: #13734a; }
+    .hl-support { background: var(--support); color: #6945a6; }
+    .hl-position { background: var(--position); color: #1b6670; }
+    .hl-respond { background: var(--respond); color: #7a5600; }
+    .hl-end { background: var(--end); color: #3949ab; }
+    .legend { gap: 8px; margin-top: 12px; }
+    .legend .mini-tag { padding: 8px 12px; font-size: 0.86rem; }
+    .confusion-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .confusion-card { background: white; border: 1px solid rgba(11,79,138,0.10); border-radius: 16px; padding: 14px; box-shadow: 0 8px 16px rgba(11,79,138,0.06); }
+    .confusion-card h3 { margin: 0 0 8px; color: var(--red); font-size: 1.02rem; }
+    .confusion-card p { margin: 8px 0 0; color: var(--muted); line-height: 1.6; }
+    .footer { text-align: center; color: var(--muted); font-size: 0.95rem; padding: 6px 0 28px; }
+    .tiny { font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 1024px) {
+      .tools-inner { grid-template-columns: 1fr; }
+      .quick-grid, .family-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .meta-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .hero-card { grid-template-columns: 1fr; text-align: center; }
+      .logo-wrap img { max-width: 130px; }
+      .stat-row { justify-content: center; }
+      .quick-grid, .family-nav, .confusion-grid { grid-template-columns: 1fr; }
+      summary { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell hero">
+    <div class="hero-card">
+      <div class="logo-wrap"><img src="logo.png" alt="Panagiotis Domvros EFL Hub logo" /></div>
+      <div>
+        <div class="eyebrow">English writing support</div>
+        <h1>Link It Right!</h1>
+        <p class="subtitle">The English Linking Words Hub</p>
+        <p class="hero-copy">Find the right phrase fast, understand what it does, and build stronger paragraphs with confidence.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sticky-tools">
+    <div class="tools-inner">
+      <label class="search-wrap" aria-label="Search linking words or categories">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 105.293 14.293l4.207 4.207 1.414-1.414-4.207-4.207A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z"></path></svg>
+        <input id="searchInput" type="search" placeholder="Search a phrase, category, or function... e.g. contrast, however, result" />
+      </label>
+
+      <div class="utility-group">
+        <button id="openAllBtn" type="button">Open all</button>
+        <button id="closeAllBtn" type="button">Close all</button>
+      </div>
+
+      <div class="utility-group">
+        <button id="clearSearchBtn" type="button">Clear search</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-shell">
+    <details class="section-panel">
+      <summary>
+        <div>
+          <h2>I want to...</h2>
+          <p class="section-intro">Choose a purpose and jump straight to the right category.</p>
+        </div>
+      </summary>
+      <div class="panel-body">
+        <div class="quick-grid" id="quickGrid"></div>
+      </div>
+    </details>
+
+    <details class="section-panel">
+      <summary>
+        <div>
+          <h2>Learn the big picture</h2>
+          <p class="section-intro"></p>
+        </div>
+      </summary>
+      <div class="panel-body">
+        <div class="family-nav" id="familyNav"></div>
+      </div>
+    </details>
+
+    <details class="section-panel" id="master-list">
+      <summary>
+        <div>
+          <h2>Browse the full hub</h2>
+          <p class="section-intro">Search, scan, and open the category you need. Click any phrase pill to copy it.</p>
+        </div>
+      </summary>
+      <div class="panel-body">
+        <div class="results-bar">
+          <div>
+            <p class="results-note" id="resultsNote">Showing everything.</p>
+          </div>
+          <div class="tiny">Tip: click any phrase pill to copy it.</div>
+        </div>
+        <div class="categories" id="categories"></div>
+      </div>
+    </details>
+
+    <details class="section-panel" id="confusions">
+      <summary>
+        <div>
+          <h2>Common confusions</h2>
+          <p class="section-intro">These pairs often look similar, but they do different jobs in a sentence or paragraph.</p>
+        </div>
+      </summary>
+      <div class="panel-body">
+        <div class="confusion-grid" id="confusionGrid"></div>
+      </div>
+    </details>
+
+    <details class="section-panel" id="model">
+      <summary>
+        <div>
+          <h2>Mini model in action</h2>
+          <p class="section-intro">Click any highlighted phrase to jump to its category.</p>
+        </div>
+      </summary>
+      <div class="panel-body">
+        <div class="sample-paragraph">
+        <span class="hl hl-start" data-target="Opening">To begin with,</span> <span class="hl hl-start" data-target="Topic Framing">the central issue is</span> unequal access to education.
+        <span class="hl hl-start" data-target="Sequencing">First,</span> many students lack basic resources.
+        <span class="hl hl-build" data-target="Addition">In addition,</span> teacher shortages make the situation worse.
+        <span class="hl hl-build" data-target="Emphasis">Indeed,</span> this problem is especially serious in rural areas.
+        <span class="hl hl-build" data-target="Comparison">Similarly,</span> other public services often suffer from the same imbalance.
+        <span class="hl hl-shift" data-target="Contrast">However,</span> funding alone will not solve everything.
+        <span class="hl hl-shift" data-target="Concession">Although</span> increased investment is necessary, it must be carefully targeted.
+        This problem <span class="hl hl-explain" data-target="Cause / Reason">stems from</span> long-term structural inequality.
+        <span class="hl hl-explain" data-target="Effect / Result">As a result,</span> student performance often declines.
+        <span class="hl hl-explain" data-target="Purpose">In order to</span> improve the situation, governments must support both infrastructure and teacher training.
+        <span class="hl hl-support" data-target="Example / Illustration">For example,</span> schools that receive sustained support often show measurable progress.
+        <span class="hl hl-support" data-target="Clarification">To clarify,</span> this means support over time, not one-off interventions.
+        <span class="hl hl-support" data-target="Reformulation / Restatement">In other words,</span> short-term fixes are rarely enough.
+        <span class="hl hl-position" data-target="Opinion / Personal Stance">In my view,</span> reform should begin with the most disadvantaged communities.
+        <span class="hl hl-position" data-target="Academic Stance / Impersonal Evaluation">It can be argued that</span> broader policy change is essential.
+        <span class="hl hl-position" data-target="Hedging / Caution">Arguably,</span> success will depend on political will.
+        Nevertheless, <span class="hl hl-position" data-target="Certainty / Strong Assertion">it is clear that</span> action is urgently needed.
+        <span class="hl hl-respond" data-target="Solution / Recommendation">To address this,</span> a long-term national strategy should be introduced.
+        <span class="hl hl-respond" data-target="Outcome">This would help to</span> reduce inequality and improve outcomes.
+        <span class="hl hl-end" data-target="Conclusion">In conclusion,</span> meaningful reform requires both commitment and careful planning.
+        </div>
+        <div class="legend">
+          <span class="mini-tag family-Start">Start</span>
+          <span class="mini-tag family-Build">Build</span>
+          <span class="mini-tag family-Shift">Shift</span>
+          <span class="mini-tag family-Explain">Explain</span>
+          <span class="mini-tag family-Support">Support</span>
+          <span class="mini-tag family-Position">Position</span>
+          <span class="mini-tag family-Respond">Respond</span>
+          <span class="mini-tag family-End">End</span>
+        </div>
+      </div>
+    </details>
+
+    <div class="footer">✨✍️ Created by Panagiotis Domvros, English and Drama Teacher, All Rights Reserved ✍️✨</div>
+  </main>
+
+  <script>
+    const categories = [{"num": 1, "name": "Opening", "function": "starts a text, paragraph, speech, or line of argument.", "items": ["To begin with,", "To start with,", "First of all,", "At the outset,", "At the very outset,", "Initially,", "At the start,", "As a starting point,", "At the beginning,", "It is worth beginning with...", "One should begin by noting that...", "Let us begin with...", "A useful starting point is...", "It is appropriate to begin by considering...", "We may begin by observing that..."], "family": "Start", "example": "To begin with, regular reading helps students build vocabulary naturally.", "warning": ""}, {"num": 2, "name": "Topic Framing", "function": "introduces the issue, topic, or focus of discussion.", "items": ["The main issue is...", "The central issue is...", "The key issue is...", "The central question is...", "The main question is...", "The topic under discussion is...", "This discussion focuses on...", "This essay examines...", "This argument concerns...", "The debate centres on...", "The point at issue is...", "The matter under consideration is...", "A major concern is...", "The focus here is on...", "The question that arises is whether...", "What must be considered is...", "The problem we face is...", "The subject of this analysis is...", "The discussion turns on...", "The key concern here is..."], "family": "Start", "example": "The central question is whether homework always improves learning.", "warning": ""}, {"num": 3, "name": "Sequencing", "function": "organizes points in order.", "items": ["First,", "Second,", "Third,", "Firstly,", "Secondly,", "Thirdly,", "To begin,", "Next,", "Then,", "After that,", "Afterwards,", "Subsequently,", "Thereafter,", "Following this,", "In the next stage,", "The next point is...", "Another point to consider is...", "Later,", "Meanwhile,", "In the meantime,", "At the same time,", "Finally,", "Lastly,", "In the final stage,", "To conclude this sequence,"], "family": "Start", "example": "First, students brainstorm ideas. Next, they organise them into a paragraph.", "warning": ""}, {"num": 4, "name": "Addition", "function": "adds supporting or related information.", "items": ["Also,", "Too,", "As well,", "In addition,", "Additionally,", "Moreover,", "Furthermore,", "What is more,", "Besides,", "Apart from this,", "Beyond this,", "On top of that,", "Over and above that,", "Equally important,", "Another point is that...", "It is also worth noting that...", "It should also be noted that...", "One should also bear in mind that...", "Not to mention...", "Coupled with this,", "Alongside this,", "Added to this,", "To add to this,", "Another consideration is...", "It is equally worth noting that..."], "family": "Build", "example": "Moreover, speaking practice helps learners feel more confident.", "warning": ""}, {"num": 5, "name": "Emphasis", "function": "strengthens a point or highlights importance.", "items": ["Indeed,", "In fact,", "As a matter of fact,", "Certainly,", "Clearly,", "Undoubtedly,", "Above all,", "Most importantly,", "More importantly,", "Significantly,", "Notably,", "Particularly,", "Especially,", "It is important to note that...", "It is important to stress that...", "It should be stressed that...", "It should be emphasized that...", "It must be emphasized that...", "What is particularly important is...", "What is especially striking is...", "A crucial point is that...", "A key point is that...", "It cannot be overlooked that...", "One must not forget that...", "It is worth stressing that..."], "family": "Build", "example": "Above all, students need clear feedback they can act on.", "warning": ""}, {"num": 6, "name": "Comparison", "function": "shows similarity between ideas or situations.", "items": ["Similarly,", "Likewise,", "In the same way,", "By the same token,", "Comparably,", "Correspondingly,", "In like manner,", "Along similar lines,", "In a similar way,", "In much the same way,", "The same applies to...", "The same is true of...", "In a similar vein,", "This is comparable to...", "This parallels...", "This mirrors...", "This resembles...", "Compared with this,", "When compared with...", "Much like...", "By comparison,", "In comparison with...", "Similar to this,", "In the same vein,", "This bears comparison with..."], "family": "Build", "example": "Similarly, group projects can improve both speaking and teamwork.", "warning": ""}, {"num": 7, "name": "Contrast", "function": "introduces difference or opposition.", "items": ["However,", "Yet,", "But,", "Still,", "Even so,", "That said,", "Having said that,", "In contrast,", "By contrast,", "On the other hand,", "Conversely,", "Alternatively,", "Instead,", "As opposed to this,", "In stark contrast,", "In sharp contrast,", "In opposition to this,", "Unlike this,", "Whereas...", "While...", "Rather than...", "Different from this,", "On the flip side,", "By way of contrast,", "In a different respect,"], "family": "Shift", "example": "However, too much homework can reduce motivation.", "warning": "Watch out: 'however' introduces contrast between statements; it does not work like 'although' inside a clause."}, {"num": 8, "name": "Concession", "function": "accepts part of a point before redirecting the argument.", "items": ["Although...", "Though...", "Even though...", "While it is true that...", "Admittedly,", "Granted,", "To some extent,", "It is true that..., but...", "There is some truth in this, but...", "One may accept that..., yet...", "Although this may be the case, ...", "Even if this is so, ...", "While one cannot deny that..., ...", "Despite this, ...", "In spite of this, ...", "Be that as it may, ...", "Even if one accepts this, ...", "Much as one may argue that..., ...", "Allowing for this, ...", "Even granting that..., ..."], "family": "Shift", "example": "Although the task is challenging, it is still manageable with support.", "warning": "Watch out: concession accepts a point before redirecting it. It is not exactly the same as simple contrast."}, {"num": 9, "name": "Correction / Reversal", "function": "corrects, replaces, or reverses a previous statement.", "items": ["On the contrary,", "Rather,", "More accurately,", "More precisely,", "To be more precise,", "To be more accurate,", "Actually,", "Quite the opposite,", "Far from being..., it is...", "Not X, but Y", "Better still,", "Or rather,", "To put it more correctly,", "Strictly speaking,", "In reality,", "The truth is that...", "A more accurate way of putting this is...", "What should be said instead is...", "More properly,", "Put more exactly,"], "family": "Shift", "example": "It is not a minor issue; on the contrary, it affects the whole class.", "warning": ""}, {"num": 10, "name": "Cause / Reason", "function": "explains why something happens.", "items": ["Because...", "Since...", "As...", "Because of this,", "Due to this,", "Owing to this,", "On account of this,", "Thanks to this,", "Stemming from this,", "Triggered by this,", "Arising from this,", "This stems from...", "This arises from...", "This results from...", "This can be attributed to...", "This is caused by...", "This is due to...", "This is largely explained by...", "One reason for this is...", "The reason is that...", "The reason why... is that...", "This is rooted in...", "This originates in...", "This derives from...", "Given that...", "In view of the fact that...", "For the simple reason that...", "Inasmuch as...", "Seeing that..."], "family": "Explain", "example": "Many learners struggle because they do not get enough practice.", "warning": "Watch out: cause explains why something happens; result shows what follows."}, {"num": 11, "name": "Effect / Result", "function": "shows what follows from a cause.", "items": ["Therefore,", "Thus,", "Hence,", "Consequently,", "As a result,", "As a consequence,", "For this reason,", "Accordingly,", "So,", "This leads to...", "This results in...", "This gives rise to...", "This brings about...", "This causes...", "This produces...", "The result is...", "One consequence of this is...", "It follows that...", "This means that...", "This inevitably leads to...", "This ultimately causes...", "In consequence,", "Thereby,", "In turn,", "This has the effect of...", "With the result that...", "And so...", "As such,", "From this it follows that...", "The outcome is that..."], "family": "Explain", "example": "As a result, their writing becomes clearer and more organised.", "warning": "Watch out: use this family after the reason is already clear."}, {"num": 12, "name": "Purpose", "function": "shows aim, objective, or intention.", "items": ["To...", "In order to...", "So as to...", "So that...", "For the purpose of...", "With the aim of...", "With the intention of...", "In an effort to...", "In an attempt to...", "In pursuit of...", "For this purpose,", "To this end,", "With this in mind,", "With the goal of...", "With a view to...", "For the sake of...", "In order that...", "To ensure that...", "So that this may...", "With the objective of...", "In the hope of...", "For the express purpose of...", "In the interests of...", "With the intention that...", "With the purpose of..."], "family": "Explain", "example": "Teachers use model paragraphs in order to show students what success looks like.", "warning": ""}, {"num": 13, "name": "Condition", "function": "shows dependence, requirement, or circumstance.", "items": ["If...", "Unless...", "Provided that...", "Providing that...", "As long as...", "So long as...", "On condition that...", "In the event that...", "Supposing that...", "Assuming that...", "Even if...", "Whether or not...", "If this is the case, ...", "Under these circumstances, ...", "In that case, ...", "Otherwise, ...", "Failing that, ...", "Should this happen, ...", "If necessary, ...", "If possible, ...", "If not, ...", "Insofar as...", "Only if...", "Unless and until...", "Assuming that this holds true, ...", "All else being equal, ...", "Under the condition that...", "In the absence of...", "Barring this, ..."], "family": "Explain", "example": "Students improve quickly if they revise a little every day.", "warning": ""}, {"num": 14, "name": "Example / Illustration", "function": "gives examples, cases, or illustrations.", "items": ["For example,", "For instance,", "A case in point is...", "To illustrate,", "By way of illustration,", "As an illustration,", "As illustrated by...", "As shown by...", "This can be seen in...", "This is evident in...", "This is clear in the case of...", "Such as...", "Namely,", "In particular,", "One example of this is...", "A good example is...", "A clear example is...", "Consider the case of...", "This is especially visible in...", "This is well illustrated by...", "This is exemplified by...", "As can be seen in...", "This can be observed in...", "An illustration of this is...", "A useful example is...", "To take one example,", "To cite one case,", "A telling example is...", "This is borne out by..."], "family": "Support", "example": "For example, a linking phrase like 'as a result' shows consequence clearly.", "warning": ""}, {"num": 15, "name": "Clarification", "function": "makes meaning clearer or removes possible misunderstanding.", "items": ["To clarify,", "To clarify further,", "For the sake of clarity,", "To make this clear,", "To put it clearly,", "To be clear,", "Let me be clear:", "In clear terms,", "In simpler terms,", "To simplify matters,", "To eliminate confusion,", "This can be understood as...", "This should be understood as...", "More clearly,", "To explain this more clearly,", "To avoid misunderstanding,", "For clarity,", "To spell this out,", "What should be clear here is that...", "By this I mean...", "To explain,", "To make matters clear,", "To state this plainly,", "To remove any doubt,", "What this refers to is..."], "family": "Support", "example": "To clarify, this page focuses on linkers for essays and paragraphs.", "warning": "Watch out: clarification makes meaning clearer; it is different from simply repeating the same idea."}, {"num": 16, "name": "Reformulation / Restatement", "function": "says the same thing in different words.", "items": ["In other words,", "That is to say,", "That is,", "To put it another way,", "Put differently,", "Stated differently,", "Expressed differently,", "In essence,", "Essentially,", "In short,", "To rephrase,", "To restate,", "What this amounts to is...", "What this suggests is...", "Put another way,", "In plain terms,", "In brief,", "In substance,", "In effect,", "The point, put simply, is that...", "To say the same thing differently,", "What this comes down to is...", "To put the matter differently,", "Boiled down, ...", "Stripped to its essentials, ..."], "family": "Support", "example": "In other words, good linkers help ideas connect smoothly.", "warning": "Watch out: reformulation says the idea again in different words."}, {"num": 17, "name": "Opinion / Personal Stance", "function": "signals a personal view or judgement.", "items": ["In my opinion,", "In my view,", "From my perspective,", "As I see it,", "To my mind,", "Personally,", "I think that...", "I believe that...", "I would argue that...", "I would suggest that...", "I would say that...", "I feel that...", "It is my view that...", "It is my belief that...", "It is my firm belief that...", "In my informed opinion, ...", "I am convinced that...", "I maintain that...", "I hold the view that...", "As far as I am concerned, ...", "For my part, ...", "My own view is that...", "I am of the opinion that...", "To my way of thinking, ...", "From where I stand, ..."], "family": "Position", "example": "In my view, students should learn a few strong linkers well before learning many rare ones.", "warning": "Watch out: this sounds personal. For essays that need a more formal tone, try the academic stance category."}, {"num": 18, "name": "Academic Stance / Impersonal Evaluation", "function": "presents a view more formally and less personally.", "items": ["It can be argued that...", "It could be argued that...", "It may be argued that...", "It can be maintained that...", "It is reasonable to suggest that...", "It seems that...", "It appears that...", "It seems likely that...", "It may be inferred that...", "The evidence suggests that...", "The evidence indicates that...", "The data imply that...", "It is widely accepted that...", "It is often claimed that...", "It has been suggested that...", "It is possible to argue that...", "A persuasive case can be made that...", "One may argue that...", "One could contend that...", "It is worth considering whether...", "There is reason to believe that...", "It may be concluded that...", "It is difficult to deny that...", "It is plausible that...", "It would appear that...", "It is conceivable that...", "One may reasonably conclude that...", "The available evidence points to the fact that...", "A strong argument can be made that...", "It is open to question whether..."], "family": "Position", "example": "It can be argued that explicit teaching of cohesion improves writing quality.", "warning": "Watch out: this sounds more formal and less personal than 'In my opinion'."}, {"num": 19, "name": "Hedging / Caution", "function": "softens a claim and avoids overstatement.", "items": ["Perhaps,", "Possibly,", "Probably,", "Arguably,", "To some extent,", "In some respects,", "In some cases,", "In many cases,", "In many respects,", "It may be the case that...", "This tends to suggest that...", "This would seem to indicate that...", "Broadly speaking,", "Generally speaking,", "On the whole,", "In general,", "More or less,", "Relatively speaking,", "To a degree,", "Up to a point,", "In part,", "At least in some contexts,", "In certain circumstances,", "It is possible that...", "It is likely that...", "It is perhaps worth noting that...", "One might suggest that...", "It would be unwise to claim that...", "It may well be that...", "On the face of it, ..."], "family": "Position", "example": "It is possible that some learners need more sentence-level support before writing full essays.", "warning": "Watch out: hedging softens claims. It is useful in academic writing when you want to avoid sounding too absolute."}, {"num": 20, "name": "Certainty / Strong Assertion", "function": "expresses confidence or firmness.", "items": ["Clearly,", "Obviously,", "Unquestionably,", "Without question,", "Without doubt,", "There is no doubt that...", "It is clear that...", "It is evident that...", "It is obvious that...", "Surely,", "Plainly,", "Decisively,", "Beyond doubt,", "It cannot be denied that...", "It is beyond dispute that...", "It is indisputable that...", "One thing is certain:", "There can be no question that...", "It is undeniable that...", "It is unmistakable that...", "It is firmly established that...", "What is clear is that...", "It is abundantly clear that...", "There is every reason to believe that...", "It is a fact that..."], "family": "Position", "example": "It is clear that coherent writing depends on logical connections between ideas.", "warning": "Watch out: strong assertion can sound powerful, but overusing it may make writing feel exaggerated."}, {"num": 21, "name": "Solution / Recommendation", "function": "proposes action, response, or improvement.", "items": ["To address this, ...", "To tackle this, ...", "To deal with this, ...", "A possible solution is...", "One possible solution is...", "A viable solution could be...", "A practical solution would be...", "One way to tackle this is...", "One way forward is to...", "This issue could be addressed by...", "This problem can be tackled by...", "A constructive response would be to...", "A useful step would be to...", "A practical way forward would be...", "One recommendation would be to...", "It would be advisable to...", "Steps should be taken to...", "Action should be taken to...", "The best course of action may be...", "A more effective approach would be...", "This problem can be mitigated by...", "A sensible response would be to...", "One measure that could help is...", "A long-term solution would be...", "An immediate step would be...", "A realistic response would be...", "Greater effort should be made to...", "Consideration should be given to...", "The answer may lie in...", "Priority should be given to..."], "family": "Respond", "example": "To address this, teachers can group linkers by function and practise them in context.", "warning": ""}, {"num": 22, "name": "Outcome", "function": "explains what a solution or action would achieve.", "items": ["This would help to...", "This would enable...", "This would allow...", "This would make it possible to...", "This would reduce...", "This would improve...", "This would strengthen...", "This would increase...", "This would encourage...", "This would prevent...", "This would minimise...", "This would ensure...", "The benefit of this would be...", "The likely outcome would be...", "This approach would lead to...", "This would have the effect of...", "This would create the conditions for...", "This would contribute to...", "This would pave the way for...", "This would go some way towards...", "This would make a significant difference to...", "In doing so, ...", "Over time, this would...", "Ultimately, this would...", "The end result would be...", "The result would be greater...", "This would lay the groundwork for...", "This would serve to...", "The net effect would be...", "This would translate into..."], "family": "Respond", "example": "This would help students choose more accurate connectors in their own writing.", "warning": ""}, {"num": 23, "name": "Conclusion", "function": "closes, summarizes, or draws together the discussion.", "items": ["In conclusion,", "To conclude,", "To sum up,", "To summarize,", "In summary,", "Overall,", "On balance,", "All in all,", "All things considered,", "Taking everything into account,", "In the final analysis,", "Ultimately,", "In the end,", "To bring this to a close,", "Wrapping this up,", "In short,", "Taken together, these points suggest that...", "What emerges from this is...", "The overall conclusion is that...", "The final point is that...", "It is therefore clear that...", "From all this, it can be concluded that...", "The evidence ultimately suggests that...", "The key takeaway is that...", "To draw the threads together, ...", "The point to remember is that...", "All things taken together, ...", "On the whole, then, ...", "In light of the above, ...", "The conclusion to be drawn is that..."], "family": "End", "example": "In conclusion, linking words are most useful when students understand the job each one does.", "warning": ""}];
+    const groups = {"Start": ["Opening", "Topic Framing", "Sequencing"], "Build": ["Addition", "Emphasis", "Comparison"], "Shift": ["Contrast", "Concession", "Correction / Reversal"], "Explain": ["Cause / Reason", "Effect / Result", "Purpose", "Condition"], "Support": ["Example / Illustration", "Clarification", "Reformulation / Restatement"], "Position": ["Opinion / Personal Stance", "Academic Stance / Impersonal Evaluation", "Hedging / Caution", "Certainty / Strong Assertion"], "Respond": ["Solution / Recommendation", "Outcome"], "End": ["Conclusion"]};
+    const quickButtons = [["start", "Start a paragraph", "Opening"], ["frame", "Frame the topic", "Topic Framing"], ["add", "Add another point", "Addition"], ["emphasize", "Emphasize", "Emphasis"], ["compare", "Compare", "Comparison"], ["contrast", "Show contrast", "Contrast"], ["concede", "Concede", "Concession"], ["cause", "Show a reason", "Cause / Reason"], ["result", "Show a result", "Effect / Result"], ["purpose", "Show purpose", "Purpose"], ["condition", "Show condition", "Condition"], ["example", "Give an example", "Example / Illustration"], ["clarify", "Clarify", "Clarification"], ["rephrase", "Rephrase", "Reformulation / Restatement"], ["opinion", "Give my opinion", "Opinion / Personal Stance"], ["academic", "Sound academic", "Academic Stance / Impersonal Evaluation"], ["hedging", "Sound cautious", "Hedging / Caution"], ["certainty", "Sound certain", "Certainty / Strong Assertion"], ["solution", "Suggest a solution", "Solution / Recommendation"], ["outcome", "Show the outcome", "Outcome"], ["conclude", "Conclude", "Conclusion"]];
+    const confusions = [{"title": "however vs although", "good": "However, the idea is useful. / Although the idea is useful, it is hard to apply.", "tip": "'However' links two statements. 'Although' introduces a dependent clause."}, {"title": "because vs therefore", "good": "Because students practised, they improved. / Students practised; therefore, they improved.", "tip": "'Because' gives the reason. 'Therefore' gives the result."}, {"title": "to clarify vs in other words", "good": "To clarify, this applies only to public schools. / In other words, private schools are not included.", "tip": "Clarification explains. Reformulation restates."}, {"title": "in my opinion vs it can be argued that", "good": "In my opinion, exams should change. / It can be argued that exam systems require reform.", "tip": "The first sounds personal. The second sounds more formal and academic."}, {"title": "hedging vs certainty", "good": "It may be the case that this approach helps. / It is clear that practice improves fluency.", "tip": "Use hedging for careful claims; use certainty when you want a strong, confident statement."}, {"title": "on the contrary vs however", "good": "It is not a small problem. On the contrary, it affects everyone. / However, the plan is expensive.", "tip": "'On the contrary' reverses a statement. It is not a general synonym for 'however'."}];
+
+    const familyDescriptions = {
+      "Start": "Begin clearly and guide the reader into the topic.",
+      "Build": "Develop ideas, add support, and strengthen key points.",
+      "Shift": "Change direction, qualify a point, or reverse an idea.",
+      "Explain": "Show reason, result, purpose, and condition.",
+      "Support": "Illustrate, clarify, and restate your meaning.",
+      "Position": "Express viewpoint, academic distance, caution, or certainty.",
+      "Respond": "Propose action and show what it could achieve.",
+      "End": "Close the paragraph or essay with control."
+    };
+
+    let currentSearch = '';
+
+    const categoriesEl = document.getElementById('categories');
+    const quickGridEl = document.getElementById('quickGrid');
+    const familyNavEl = document.getElementById('familyNav');
+    const confusionGridEl = document.getElementById('confusionGrid');
+    const resultsNoteEl = document.getElementById('resultsNote');
+    const searchInput = document.getElementById('searchInput');
+
+    function slugify(text) {
+      return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function escapeRegExp(string) {
+      return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightMatch(text, query) {
+      if (!query) return escapeHtml(text);
+      const regex = new RegExp(`(${escapeRegExp(query)})`, 'ig');
+      return escapeHtml(text).replace(regex, '<mark>$1</mark>');
+    }
+
+    function visibleItems(items) {
+      if (!currentSearch) return items;
+      const q = currentSearch.toLowerCase();
+      const matched = items.filter(item => item.toLowerCase().includes(q));
+      return matched.length ? matched : items;
+    }
+
+    function categoryMatches(cat) {
+      if (!currentSearch) return true;
+      const q = currentSearch.toLowerCase();
+      return cat.name.toLowerCase().includes(q) ||
+             cat.function.toLowerCase().includes(q) ||
+             cat.family.toLowerCase().includes(q) ||
+             cat.items.some(item => item.toLowerCase().includes(q));
+    }
+
+    function renderQuickButtons() {
+      quickGridEl.innerHTML = '';
+      quickButtons.forEach(([id, label, target]) => {
+        const btn = document.createElement('button');
+        btn.className = 'quick-btn';
+        btn.type = 'button';
+        btn.innerHTML = `<strong>${label}</strong><small>${target}</small>`;
+        btn.addEventListener('click', () => jumpToCategory(target));
+        quickGridEl.appendChild(btn);
+      });
+    }
+
+    function renderFamilyNav() {
+      familyNavEl.innerHTML = '';
+      Object.entries(groups).forEach(([family, names]) => {
+        const a = document.createElement('a');
+        a.href = `#family-${slugify(family)}`;
+        a.className = `family-card family-${family}`;
+        a.innerHTML = `
+          <h3>${family}</h3>
+          <p>${familyDescriptions[family]}</p>
+          <div class="mini-tags">
+            ${names.map(name => `<span class="mini-tag">${name}</span>`).join('')}
+          </div>`;
+        familyNavEl.appendChild(a);
+      });
+    }
+
+    function renderConfusions() {
+      confusionGridEl.innerHTML = '';
+      confusions.forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'confusion-card';
+        card.innerHTML = `<h3>${item.title}</h3><p><strong>Example:</strong> ${item.good}</p><p><strong>Tip:</strong> ${item.tip}</p>`;
+        confusionGridEl.appendChild(card);
+      });
+    }
+
+    function renderCategories() {
+      categoriesEl.innerHTML = '';
+      const filtered = categories.filter(categoryMatches);
+      const visibleCount = filtered.length;
+      resultsNoteEl.textContent = currentSearch
+        ? `Showing ${visibleCount} matching ${visibleCount === 1 ? 'category' : 'categories'} for “${currentSearch}”.`
+        : `Showing everything.`;
+
+      Object.entries(groups).forEach(([family]) => {
+        const familyCats = filtered.filter(cat => cat.family === family);
+        if (!familyCats.length) return;
+
+        const familySection = document.createElement('section');
+        familySection.className = `family-section family-${family}`;
+        familySection.id = `family-${slugify(family)}`;
+        familySection.innerHTML = `<div class="family-header"><h3>${family}</h3><p>${familyDescriptions[family]}</p></div><div class="family-body"></div>`;
+        const familyBody = familySection.querySelector('.family-body');
+
+        familyCats.forEach(cat => {
+          const details = document.createElement('details');
+          details.className = 'category';
+          details.dataset.category = cat.name;
+          if (currentSearch) details.open = true;
+
+          const phrases = visibleItems(cat.items);
+          details.innerHTML = `
+            <summary>
+              <div class="summary-title">
+                <strong>${cat.num}. ${cat.name}</strong>
+                <span>${cat.function}</span>
+              </div>
+              <div class="badge">${cat.items.length}</div>
+            </summary>
+            <div class="category-content">
+              <div class="meta-row">
+                <div class="example-box">
+                  <span class="box-label">Function in action</span>
+                  <div>${cat.example}</div>
+                </div>
+                <div class="warning-box">
+                  <span class="box-label">${cat.warning ? 'Watch out' : 'Study tip'}</span>
+                  <div>${cat.warning || 'Use the category function first, then choose the phrase that best fits your sentence.'}</div>
+                </div>
+              </div>
+              <div class="phrase-grid">
+                ${phrases.map(item => `<button class="phrase-pill" type="button" data-copy="${escapeHtml(item)}">${highlightMatch(item, currentSearch)}</button>`).join('')}
+              </div>
+              <div class="helper-note">Click a phrase to copy it to your clipboard.</div>
+            </div>`;
+          familyBody.appendChild(details);
+        });
+
+        categoriesEl.appendChild(familySection);
+      });
+
+      bindCopyButtons();
+    }
+
+    function bindCopyButtons() {
+      document.querySelectorAll('.phrase-pill').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const text = btn.getAttribute('data-copy');
+          const original = btn.textContent;
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = 'Copied!';
+            setTimeout(() => { btn.textContent = original; }, 900);
+          } catch (e) {}
+        });
+      });
+    }
+
+    function jumpToCategory(name) {
+      const details = [...document.querySelectorAll('details.category')].find(d => d.dataset.category === name);
+      if (details) {
+        details.open = true;
+        details.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        currentSearch = '';
+        searchInput.value = '';
+        renderCategories();
+        setTimeout(() => {
+          const target = [...document.querySelectorAll('details.category')].find(d => d.dataset.category === name);
+          if (target) {
+            target.open = true;
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 60);
+      }
+    }
+
+    searchInput.addEventListener('input', e => {
+      currentSearch = e.target.value.trim();
+      renderCategories();
+    });
+
+    document.getElementById('clearSearchBtn').addEventListener('click', () => {
+      currentSearch = '';
+      searchInput.value = '';
+      renderCategories();
+    });
+
+    document.getElementById('openAllBtn').addEventListener('click', () => {
+      document.querySelectorAll('details.category').forEach(d => d.open = true);
+    });
+
+    document.getElementById('closeAllBtn').addEventListener('click', () => {
+      document.querySelectorAll('details.category').forEach(d => d.open = false);
+    });
+
+    document.querySelectorAll('.hl').forEach(span => {
+      span.addEventListener('click', () => jumpToCategory(span.dataset.target));
+    });
+
+    renderQuickButtons();
+    renderFamilyNav();
+    renderConfusions();
+    renderCategories();
+  </script>
+</body>
+</html>
